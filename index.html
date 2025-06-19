@@ -1,16 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8"/>
-    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Gemini Clone</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  
+  <!-- Favicon and Icons -->
+  <link rel="icon" type="image/svg+xml" href="https://ai.devsytech.com/ai-logo.ico" />
+  <link rel="icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="16x16 32x32 48x48 64x64" type="image/png" />
+  <link rel="icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="16x16" type="image/png" />
+  <link rel="icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="32x32" type="image/png" />
+  <link rel="icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="48x48" type="image/png" />
+  <link rel="icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="64x64" type="image/png" />
+
+  <!-- Apple Touch Icons for iOS Devices -->
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="57x57" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="60x60" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="72x72" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="76x76" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="114x114" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="120x120" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="144x144" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="152x152" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" sizes="180x180" />
+  <link rel="apple-touch-icon" href="https://ai.devsytech.com/ai-logo.ico" />
+
+  <!-- Viewport and Mobile Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=0.95" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Devsy AI" />
+  <meta name="application-name" content="Devsy AI" />
+  <meta name="msapplication-TileColor" content="#000000" />
+  <meta name="msapplication-TileImage" content="https://ai.devsytech.com/ai-logo.ico" />
+  <meta name="msapplication-config" content="https://ai.devsytech.com/ai-logo.ico" />
+  <meta name="msapplication-square70x70logo" content="https://ai.devsytech.com/ai-logo.ico" />
+  <meta name="msapplication-square150x150logo" content="https://ai.devsytech.com/ai-logo.ico" />
+  <meta name="msapplication-wide310x310logo" content="https://ai.devsytech.com/ai-logo.ico" />
+  <meta name="msapplication-square310x310logo" content="https://ai.devsytech.com/ai-logo.ico" />
+
+  <!-- Title -->
+  <title>Devsy AI - Intelligence Amplified</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Devsy AI is a cutting-edge artificial intelligence developed by Devsy Tech. Unlock AI-powered automation, content generation, and advanced computing solutions." />
+  <meta name="keywords" content="Devsy AI, artificial intelligence, AI solutions, AI automation, machine learning, AI-powered tools, Devsy Tech, content generation, advanced computing" />
+  <meta name="author" content="Devsy Tech" />
+  <meta name="robots" content="index, follow" />
+  <meta name="revisit-after" content="7 days" /> <!-- Suggests search engines to revisit -->
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://ai.devsytech.com/" />
+
+  <!-- Open Graph (OG) for Social Sharing -->
+  <meta property="og:title" content="Devsy AI - Intelligence Amplified" />
+  <meta property="og:description" content="Discover Devsy AI, a powerful artificial intelligence created by Devsy Tech for automation, content generation, and advanced computing." />
+  <meta property="og:image" content="https://ai.devsytech.com/ai-logo.ico" /> <!-- Use absolute URL for better compatibility -->
+  <meta property="og:url" content="https://ai.devsytech.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Devsy AI" />
+  <meta property="og:locale" content="en_US" /> <!-- Specify language and region -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Devsy AI - Intelligence Amplified" />
+  <meta name="twitter:description" content="Discover Devsy AI, a powerful artificial intelligence created by Devsy Tech for automation, content generation, and advanced computing." />
+  <meta name="twitter:image" content="https://ai.devsytech.com/ai-logo.ico" /> <!-- Use absolute URL -->
+  <meta name="twitter:url" content="https://ai.devsytech.com/" />
+  <meta name="twitter:site" content="@DevsyTech" /> <!-- Add your Twitter handle if applicable -->
+  <meta name="twitter:creator" content="@DevsyTech" /> <!-- Add creator handle if applicable -->
+
+  <!-- Preconnect and Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- React and ReactDOM -->
+  <script src="https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@17.0.2/umd/react-dom.development.js"></script>
+  <!-- Babel for JSX -->
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.20.6/babel.min.js"></script>
+  <!-- React Ace Editor -->
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.12.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-ace@10.1.0/dist/react-ace.min.js"></script>
+  <!-- React Quill -->
+  <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/react-quill@2.0.0-beta.4/dist/react-quill.js"></script>
+  <!-- React Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/react-icons@4.10.1/lib/index.umd.min.js"></script>
+  <!-- Web Manifest -->
+  <link rel="manifest" href="/manifest.json" />
 </head>
+
 <body>
-<div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
+  <div id="root"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
+
 </html>

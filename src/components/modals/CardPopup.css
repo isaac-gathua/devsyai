@@ -1,0 +1,215 @@
+/* CardPopup.css */
+
+/* Define CSS variables for themes and common styles */
+:root {
+    --icon-hover-bg-color: rgba(255, 255, 255, 0.1);
+    /* Light transparent white */
+    /* Default light theme gradient for the glassy card effect */
+    --gradient-promo-card: linear-gradient(135deg, rgba(255, 255, 255, 0.572), rgba(180, 174, 174, 0.327));
+    --text-color: #e5e7eb;
+    /* Dark gray for light theme text */
+    --bg-color: #f3f4f6;
+    /* Light gray background */
+}
+
+/* Dark theme variables */
+.dark-theme {
+    --gradient-promo-card: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15));
+    /* Dark theme glassy gradient */
+    --text-color: #e5e7eb;
+    /* Light gray for dark theme text */
+    --bg-color: #1f2937;
+    /* Dark background */
+}
+
+.promo-card {
+    /* Vibrant multi-color gradient */
+    background: linear-gradient(20deg, #ff6b6b, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    /* Apply the animation */
+   
+
+    padding: 1rem 1.25rem; /* Use rem units for scalable padding */
+    border-radius: 1.875rem; /* Use rem units for scalable border-radius */
+    box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.4); /* Use rem for shadow values */
+    position: relative;
+    width: calc(100% - 2rem); /* Adjusted width to account for horizontal padding */
+    max-width: 900px; /* Add a max-width to prevent it from getting too wide on large screens */
+    margin: 1rem auto; /* Center the card horizontally and add vertical margin */
+    display: flex;
+    flex-direction: row; /* Default for larger screens */
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    
+    margin-left: 20px !important; /* Space from the left edge */
+    
+}
+
+
+.promo-card__close-button {
+    background: none;
+    border: none;
+    color: #a0a0a0;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 5px;
+    line-height: 1;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 10px;
+    /* Space from the button */
+    border-radius: 50%;
+    width: 28px;
+    /* Give it a fixed width and height for circular background */
+    height: 28px;
+    display: flex;
+    /* Use flexbox to center the 'x' */
+    justify-content: center;
+    align-items: center;
+}
+
+.promo-card__close-button:hover {
+    background: var(--icon-hover-bg-color);
+    /* Use the defined CSS variable */
+    color: #fff;
+    /* Ensure color changes on hover too */
+}
+
+/* Group text elements in a div to manage their layout */
+.promo-card__text-content {
+    display: flex;
+    flex-direction: column;
+    /* Stack title on top, description below */
+    flex-grow: 1;
+    /* Allows text content to take up available space */
+    margin-right: 15px;
+    /* Space between text and button group */
+    /* Remove white-space: nowrap and overflow: hidden here to allow wrapping */
+    /* Add max-width to prevent it from growing too wide and pushing buttons too much */
+    max-width: calc(100% - 120px);
+    /* Adjust based on expected button group width */
+}
+
+.promo-card__title {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-color);
+    /* Ensure title is white for contrast */
+    /* Allow wrapping by default */
+    word-break: break-word;
+    /* Helps with long words */
+    line-height: 1.2;
+    /* Tighten line height for stacked title */
+    margin-bottom: 3px;
+    /* Small space between title and description */
+}
+
+.promo-card__description {
+    font-size: 0.85em;
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.4;
+    /* Allow wrapping by default */
+    word-break: break-word;
+    /* Helps with long words */
+}
+
+.promo-card__action-button {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    /* Removed transform */
+    white-space: nowrap;
+    /* Prevent button text from wrapping */
+    flex-shrink: 0;
+}
+
+.promo-card__action-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+    .promo-card {
+        padding: 12px 15px;
+        flex-direction: column;
+        /* Stack items vertically on smaller screens */
+        align-items: flex-start;
+        /* Align stacked items to the start */
+        gap: 10px;
+        margin-left: 0;
+        /* Remove fixed margin on small screens */
+        margin-right: 0;
+        /* Ensure no extra margin */
+    }
+
+    .promo-card__text-content {
+        margin-right: 0;
+        width: 100%;
+        /* Take full width when stacked */
+        max-width: 100%;
+        /* Ensure no max-width limits when stacked */
+    }
+
+    .promo-card__title {
+        font-size: 1em;
+    }
+
+    .promo-card__description {
+        font-size: 0.8em;
+    }
+
+    /* Button and close button wrapper when stacked */
+    .promo-card__button-group-wrapper {
+        width: 100%;
+        /* Make button group take full width */
+        justify-content: flex-end;
+        /* Push button to right */
+    }
+
+    .promo-card__action-button {
+        padding: 7px 15px;
+        font-size: 0.85em;
+        align-self: flex-end;
+        /* This might be redundant due to parent flex, but good for clarity */
+    }
+
+    .promo-card__close-button {
+        /* Keep it part of the button group, let flex handle it */
+        position: static;
+        /* Remove absolute positioning on small screens */
+        top: auto;
+        right: auto;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 350px) {
+    .promo-card {
+        padding: 10px 12px;
+    }
+
+    .promo-card__title {
+        font-size: 0.95em;
+    }
+
+    .promo-card__description {
+        font-size: 0.75em;
+    }
+
+    .promo-card__action-button {
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+}

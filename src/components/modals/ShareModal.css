@@ -1,0 +1,341 @@
+/* ShareModal.css */
+/* Dark overlay behind modal (consistent with settings modal) */
+.share-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* Slightly darker overlay */
+  z-index: 1000!important; /* Ensure it's on top of other content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Modern Modal container - Specific to ShareModal */
+.share-modal-content.modal-content { /* Applying general modal-content styles and specific share-modal-content */
+  background-color: var(--secondary-bg); /* Use actual background variable */
+  color: var(--modal-content-actual-color); /* Use actual color variable */
+  width: 90%; /* Responsive width */
+  max-width: 450px; /* Slightly narrower for better focus */
+  border-radius: 16px !important; /* Even more rounded corners */
+  outline: none;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+  opacity: 1;
+  display: flex;
+  z-index: 1000 !important; /* Ensure it's on top of other content */
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Share Modal Header */
+.share-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px; /* Increased padding */
+  border-bottom: 1px solid var(--border-color); /* Themed border */
+  margin: 20px;
+}
+
+.share-modal-header h2 {
+  margin: 0;
+  font-size: 22px; /* Larger title */
+  font-weight: 600; /* Semi-bold font */
+  color: var(--modal-header-color); /* Themed header color */
+}
+
+/* Close Icon - Modern Remix Icon (or your icon library) */
+.share-modal-close-icon.share-close-icon {
+  background: none;
+  border: none;
+  color: var(--close-icon-color); /* Themed close icon color */
+  font-size: 28px; /* Slightly larger close icon */
+  cursor: pointer;
+  opacity: 0.7; /* Slightly less opaque */
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.share-modal-close-icon.share-close-icon:hover {
+  opacity: 1; /* Fully opaque on hover */
+  color: var(--close-icon-hover-color); /* Themed hover color */
+}
+
+
+/* Share Modal Body */
+.share-modal-body {
+  padding: 25px; /* Increased padding */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Increased spacing between elements in body */
+}
+
+.share-modal-note {
+  color: var(--modal-content-color); /* Themed text color */
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.8; /* Slightly softer text */
+  text-align: center; /* Center the note */
+}
+
+.share-modal-loading-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--secondary-bg); /* Match modal background */
+  z-index: 2; /* Ensure it's on top of other content */
+}
+
+.share-modal-loading-icon-centered {
+  width: 50px;
+  height: auto;
+  animation: rotate 1.5s linear infinite;
+  margin-bottom: 15px;
+}
+
+.share-modal-loading-text-centered {
+  color: var(--modal-content-color);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.share-modal-loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center content horizontally */
+  gap: 12px; /* Spacing between icon and text */
+  color: var(--modal-content-color); /* Themed loading text color */
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.share-modal-loading-icon {
+  width: 35px; /* Adjust size of loading icon */
+  height: auto;
+  animation: rotate 1.5s linear infinite; /* Smooth rotation animation */
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+/* Input Group for Share Link */
+.share-modal-input-group {
+  display: flex;
+  flex-direction: column; /* Stack input and button on smaller screens */
+  gap: 12px; /* Spacing between input and button */
+}
+
+.share-modal-input {
+  padding: 14px 18px;
+  border: 1px solid #7f8beb; /* Themed input border */
+  border-radius: 10px; /* Rounded input corners */
+  font-size: 16px;
+  margin: 20px !important;
+  color: var(--settings-item-select-color); /* Themed input text color */
+  background-color: var(--settings-item-select-bg); /* Themed input background */
+  width: 90%; /* Input takes full width */
+  box-sizing: border-box; /* Padding inside width */
+  transition: border-color 0.2s ease;
+}
+
+.share-modal-input:focus {
+  outline: none;
+  border-color: #646fed; /* Themed focus border */
+  box-shadow: 0 0 10px rgba(#646fed, 0.2); /* Subtle focus shadow - adjust rgba if needed */
+}
+
+
+/* Copy Button */
+.share-modal-copy-btn.share-copy-btn {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px; /* Rounded button corners */
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  margin-left: 20px;
+  margin-right: 20px;
+  background-color: #2d4aef; /* Modern primary button color */
+  color: var(--primary-button-color);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.share-modal-copy-btn.share-copy-btn:hover {
+  background-color: #576eee; /* Slightly darker hover color */
+  transform: translateY(-1px); /* Slight lift on hover */
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.share-modal-copy-btn.share-copy-btn:active {
+  transform: translateY(0); /* Press down effect */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.share-modal-copy-btn.share-copy-btn.copied {
+  background-color: #28a745; /* Green for copied state */
+}
+
+/* Generate/Update Button */
+.share-modal-generate-btn.share-btn {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  margin-left: 20px;
+  margin-right: 20px;
+  background-color: #2d4aef;
+  color: var(--primary-button-color);
+  transition: background-color 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.share-modal-generate-btn.share-btn:hover {
+  background-color: #566df0;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.share-modal-generate-btn.share-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Share Modal Footer - for Close Button */
+.share-modal-footer {
+  padding: 15px 25px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  margin: 20px;
+  justify-content: flex-end; /* Align close button to the right */
+}
+
+
+/* Close Button in Footer */
+.share-modal-close-btn.share-btn {
+  padding: 12px 20px;
+  border: 1px solid #eeeeee4c; /* Initially transparent border */
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--modal-content-color); /* Themed text color */
+  background-color: transparent; /* No background */
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; /* Smooth transitions */
+}
+
+.share-modal-close-btn.share-btn:hover {
+  background-color: rgba(var(--accent-hover), 0.1); /* Light themed background on hover */
+  color: var(--tab-button-active-color); /* Themed hover text color */
+  border-color: rgba(var(--tab-button-active-color-rgb), 0.3); /* Light themed border on hover */
+}
+
+/* Responsive adjustments - Optional, adjust breakpoints as needed */
+@media (max-width: 400px) {
+  .share-modal-content.modal-content {
+    width: 95%; /* Further reduce width on very small screens */
+  }
+  .share-modal-header {
+    padding: 15px;
+  }
+  .share-modal-body {
+    padding: 15px;
+  }
+  .share-modal-footer {
+    padding: 10px 15px;
+  }
+  .share-modal-input-group {
+    flex-direction: column; /* Stack input and button */
+  }
+}
+
+.share-modal-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 20px;
+  color: white;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+.social-icon.linkedin {
+  background-color: #0077B5;
+}
+
+.social-icon.facebook {
+  background-color: #1877F2;
+}
+
+.social-icon.reddit {
+  background-color: #FF4500;
+}
+
+.social-icon.x {
+  background-color: #000000;
+}
+
+.social-icon.whatsapp {
+  background-color: #25D366;
+}
+
+/* Optional: Add hover effects for each platform */
+.social-icon.linkedin:hover {
+  background-color: #005f91;
+}
+
+.social-icon.facebook:hover {
+  background-color: #135dc6;
+}
+
+.social-icon.reddit:hover {
+  background-color: #d83a00;
+}
+
+.social-icon.x:hover {
+  background-color: #1a1a1a;
+}
+
+.social-icon.whatsapp:hover {
+  background-color: #1eb353;
+}

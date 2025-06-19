@@ -1,0 +1,534 @@
+/* Base Modal Overlay Styles */
+.chat-list-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.321);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  will-change: opacity; /* Optimize for animation */
+  touch-action: none; /* Prevent default touch actions */
+}
+.rmodal-component .rmc-body .rmc-dialog .rmc-dialog-content  {
+    background-color: var(--secondary-bg) !important;
+    color: var(--primary-text) !important;
+    overflow-y: hidden !important;
+}
+.rmodal-component .rmc-body .rmc-dialog .rmc-dialog-content .rmc-header {
+    background-color: var(--secondary-bg) !important;
+    color: var(--primary-text) !important;
+     overflow-y: hidden !important;
+}
+
+.rmodal-component .rmc-body .rmc-dialog .rmc-dialog-content .rmc-header .rmc-header-close-line {
+    background: #eee!important;
+}
+.rmodal-component .rmc-body {
+    overflow-y: hidden !important;
+}
+
+
+.rmodal-component .rmc-back-drop{right:0;bottom:0;left:0;background-color:#272c36;  
+ backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);}
+/* Base Modal Content Styles */
+.chat-list-modal {
+  background-color: var(--secondary-bg) !important;
+  border-radius: 15px;
+  width: 800px;
+  max-width: 800px;
+  max-height: 80vh;
+  height: 70vh;
+  overflow: hidden;
+  position: relative;
+  color: var(--primary-text);
+  display: flex;
+  flex-direction: column;
+  will-change: transform; /* Optimize for drag/animation */
+}
+.chat-list-modal-content {
+  background-color: var(--secondary-bg);
+  /* Retain other existing styles */
+}
+
+.chat-list-modal-header {
+  position: relative;
+  border-radius: 15px 15px 0 0;
+  background-color: var(--secondary-bg);
+  z-index: 10;
+  padding: 20px;
+  border-bottom: 1px solid var(--popup-border-color);
+  text-align: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.chat-list-modal-header h2 {
+  margin: 0;
+  font-size: 1.2em;
+  color: var(--primary-text);
+}
+
+/* Draggable Handle for Mobile */
+.draggable-handle {
+  display: none;
+  width: 40px;
+  height: 5px;
+  background-color: var(--popup-border-color);
+  border-radius: 2.5px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+/* Close Icon for Desktop */
+.chat-list-close-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.chat-list-close-icon:hover {
+  background-color: var(--icon-hover-bg-color);
+}
+
+
+.sticky-search {
+  position: sticky !important;
+  top: 0;
+  z-index: 1; /* Ensure it stays above the chat list */
+  background-color: var(--secondary-bg); /* Prevent transparency issues */
+  padding: 10px; /* Adjust as needed */
+}
+
+.scrollable-chats {
+  flex: 1; /* Take remaining space */
+  overflow-y: auto; /* Enable vertical scrolling */
+  padding: 10px; /* Adjust as needed */
+}
+
+.chat-list-modal-body {
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain; /* Prevent overscroll bounce */
+}
+
+/* Search Input Styles */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 0 20px;
+}
+
+.chat-list-search-input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border: 1px solid var(--popup-border-color);
+  border-radius: 20px;
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.chat-list-search-input::placeholder {
+  color: var(--secondary-text);
+}
+
+.chat-list-search-input:focus {
+  border-color: var(--main-button-bg);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 25px;
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.clear-search-btn:hover {
+  background-color: var(--icon-hover-bg-color);
+}
+
+/* New Chat Button */
+.new-chat-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background-color: var(--main-button-bg);
+  color: var(--main-button-text);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 20px 15px;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.new-chat-button:hover {
+  background-color: var(--main-button-bg-hover);
+  transform: translateY(-2px);
+}
+
+.new-chat-button:active {
+  transform: translateY(0);
+}
+
+.new-chat-button svg {
+  font-size: 18px;
+}
+
+/* Chat Group and List Item Styles */
+.chat-group {
+  margin-bottom: 20px;
+}
+
+.chat-group-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0 20px 10px;
+}
+
+.chat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  color: var(--primary-text);
+}
+
+.chat-list-item:hover {
+  background-color: var(--icon-hover-bg-color);
+}
+
+.chat-icon {
+  font-size: 20px;
+  color: var(--secondary-text);
+}
+
+.chat-title {
+  font-size: 16px;
+  color: var(--primary-text);
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.no-results-text,
+.chat-list-no-results p {
+  color: var(--secondary-text);
+  text-align: center;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+/* Skeleton Loading Styles */
+.chat-list-loading-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 20px;
+}
+
+.skeleton-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--card-bg-color);
+  overflow: hidden;
+}
+
+.skeleton-icon {
+  width: 20px;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-text {
+  flex: 1;
+  height: 16px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+.skeleton-icon,
+.skeleton-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--card-bg-color) 0%,
+    #444444 50%,
+    var(--card-bg-color) 100%
+  );
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+}
+
+/* Scrollbar Styling */
+.chat-list-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-list-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-list-modal-body::-webkit-scrollbar-thumb {
+  background: var(--search-box-textarea-scrollbar-thumb-bg);
+  border-radius: 3px;
+}
+
+.chat-list-modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--search-box-textarea-scrollbar-thumb-hover-bg);
+}
+
+/* Mobile Specific Styles */
+@media (max-width: 768px) {
+  .chat-list-modal-overlay {
+    align-items: flex-end;
+  }
+
+  .chat-list-modal-content {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    border-radius: 15px 15px 0 0 !important;
+  }
+
+  .chat-list-modal-header {
+    border-bottom: none;
+    padding-top: 15px;
+    padding-bottom: 5px;
+    cursor: grab;
+  }
+
+  .draggable-handle {
+    display: block;
+  }
+
+  .chat-list-close-icon {
+    display: none !important;
+  }
+
+  .content {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .search-input-wrapper,
+  .new-chat-button,
+  .chat-group-title,
+  .chat-list-item,
+  .chat-list-loading-container,
+  .no-results-text,
+ .chat-list-no-results p {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Desktop Specific Styles */
+@media (min-width: 769px) {
+  .chat-list-modal-content {
+    height: 70vh;
+    max-height: 80vh;
+  }
+
+  .chat-list-modal-header {
+    cursor: auto;
+  }
+
+  .chat-list-close-icon {
+    display: block;
+  }
+
+  .draggable-handle {
+    display: none !important;
+  }
+}
+
+
+/* Base Styles for the Advert Modal */
+.advert-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Slightly darker backdrop */
+  backdrop-filter: blur(8px); /* Stronger blur for emphasis */
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001; /* Higher z-index than chat modal if both can appear */
+}
+
+.advert-modal-content {
+  background-color: var(--secondary-bg);
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px; /* Max width for desktop */
+  overflow: hidden; /* Ensure image and content stay within bounds */
+  position: relative;
+  color: var(--primary-text);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); /* More prominent shadow */
+  padding-bottom: 20px; /* Padding for content below image */
+}
+
+.advert-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--card-bg-color);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out;
+  z-index: 10; /* Ensure it's above the image */
+}
+
+.advert-close-button:hover {
+  background-color: var(--icon-hover-bg-color);
+}
+
+.advert-image-container {
+  width: 100%;
+  height: 180px; /* Fixed height for the image container */
+  background-color: #333; /* Placeholder background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Ensure image doesn't overflow */
+}
+
+.advert-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cover the container, cropping if necessary */
+  display: block;
+}
+
+.advert-text-content {
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.advert-text-content h3 {
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--primary-text);
+}
+
+.advert-text-content p {
+  font-size: 0.95em;
+  color: var(--secondary-text);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.advert-check-button {
+  background-color: var(--main-button-bg);
+  color: var(--main-button-text);
+  border: none;
+  border-radius: 25px; /* Fully rounded button */
+  padding: 12px 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+
+.advert-check-button:hover {
+  background-color: var(--main-button-bg-hover);
+  transform: translateY(-2px);
+}
+
+.advert-check-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .advert-modal-content {
+    width: 95%; /* Take more width on smaller screens */
+    max-width: none; /* No max-width constraint on mobile */
+  }
+
+  .advert-image-container {
+    height: 150px; /* Slightly smaller image on mobile */
+  }
+
+  .advert-text-content {
+    padding: 15px;
+  }
+
+  .advert-text-content h3 {
+    font-size: 1.3em;
+  }
+
+  .advert-text-content p {
+    font-size: 0.9em;
+  }
+}

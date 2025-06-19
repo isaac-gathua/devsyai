@@ -1,0 +1,84 @@
+.image-skeleton {
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    width: 100%;
+    max-width: 1024px; /* Matches the generated image size */
+  }
+  
+  .skeleton-placeholder {
+    width: 60%;
+    aspect-ratio: 1 / 1; /* Maintains square aspect ratio like the generated image */
+    background-color: var(--card-bg-color); /* Use card background color */
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px; /* Optional: rounded corners */
+    animation: skeleton-shimmer 1.5s infinite linear;
+  }
+  
+  .skeleton-placeholder::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2), /* Subtle shimmer */
+      transparent
+    );
+    animation: shimmer 1.5s infinite linear;
+  }
+  
+  .skeleton-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--card-text-color); /* Use card text color */
+    text-align: center;
+    opacity: 0.7; /* Slightly transparent for a softer look */
+  }
+  
+  @keyframes skeleton-shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+  
+  .markdown-body p img {
+    width: 60% !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  /* Ensure generated image matches skeleton size */
+  .generated-image {
+    width: 60% !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+.generated-image:hover {
+  transform: scale(1.05);
+}
+

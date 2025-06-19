@@ -1,0 +1,33 @@
+.think {
+    display: inline-block;
+    font-family: monospace;
+    color: #00b7ff;
+    background-color: rgba(0, 183, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    position: relative;
+    animation: pulse 1.5s infinite ease-in-out;
+    cursor: pointer;
+  }
+  .think.expanded {
+    display: block;
+    max-width: 100%;
+    white-space: pre-wrap;
+    background-color: rgba(0, 183, 255, 0.2);
+    animation: none;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+  }
+  .think::after {
+    content: "|";
+    margin-left: 4px;
+    color: #00b7ff;
+    animation: blink 0.8s infinite step-end;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }

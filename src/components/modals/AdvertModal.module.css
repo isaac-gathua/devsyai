@@ -1,0 +1,107 @@
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top of other content */
+  }
+  
+  .modalContent {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 24px;
+    width: 400px;
+    text-align: center;
+    position: relative; /* For positioning the gradient */
+  }
+  
+  .gradientBox {
+    height: 8px;
+    background: linear-gradient(90deg, #007bff, #6610f2, #e91e63, #ffc107, #28a745, #007bff);
+    background-size: 600% 100%;
+    animation: gradientAnimation 10s infinite linear;
+    margin-bottom: 16px;
+    border-radius: 4px 4px 0 0; /* Optional: round top corners */
+  }
+  
+  @keyframes gradientAnimation {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .modalTitle {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  
+  .modalDescription {
+    color: #666;
+    margin-bottom: 24px;
+  }
+  
+  .integrationStepsTitle {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  .integrationStepsList {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 16px;
+  }
+  
+  .integrationStepsList li {
+    text-align: left;
+    margin-bottom: 8px;
+    color: #555;
+  }
+  
+  .integrationSummary {
+    color: #666;
+    margin-bottom: 24px;
+  }
+  
+  .integrationDocsButton {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    margin-bottom: 10px;
+  }
+  
+  .integrationDocsButton:hover {
+    background-color: #0056b3;
+  }
+  
+  .closeButton {
+    background-color: transparent;
+    color: #555;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .closeButton:hover {
+    color: #333;
+    border-color: #999;
+  }

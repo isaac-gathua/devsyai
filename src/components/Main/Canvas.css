@@ -1,0 +1,58 @@
+/* Canvas Wrapper Styling */
+.canvas-wrapper {
+    width: 100%; /* Make it take full width of its parent */
+    /* max-width: 800px; /* Optional: constrain max width */
+    height: 400px; /* Default height, can be overridden or made dynamic */
+    /* Or use aspect-ratio: 16 / 9; if you want a fixed aspect ratio */
+    margin-bottom: 10px; /* Space before controls */
+    position: relative; /* If needed for future absolutely positioned elements within */
+    border: 1px solid #ccc; /* Moved border here from canvas for better wrapper sizing */
+}
+
+/* Canvas Element Styling */
+.canvas-wrapper canvas {
+    display: block; /* Removes extra space below canvas */
+    /* width: 100%; /* Let the canvas element's attributes control render size */
+    /* height: 100%; */
+    /* border: 1px solid #ccc; /* Border moved to wrapper */
+}
+
+/* Controls Styling */
+.canvas-controls {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 10px; /* Space between controls */
+    align-items: center;
+    margin-top: 10px; /* Added margin for spacing from canvas-panel */
+}
+
+.canvas-controls input[type="text"] {
+    flex-grow: 1; /* Allow input to take available space */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 200px; /* Ensure input is usable on smaller flex layouts */
+}
+
+.canvas-controls button {
+    padding: 8px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.canvas-controls button:hover {
+    background-color: #0056b3;
+}
+
+/* Ensure the main panel still provides overall layout */
+.canvas-panel {
+    /* Add any specific styling for the overall panel if needed */
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}

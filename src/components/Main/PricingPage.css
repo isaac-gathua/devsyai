@@ -1,0 +1,731 @@
+/* PricingPage.css */
+:root {
+    --pricing-details-bg-color: #f0f4f9;
+    --pricing-details-text-color: #000;
+    --plans-section-bg-color: #fff;
+    --plans-section-text-color: #000;
+    --plan-card-bg-color: #fff;
+    --plan-card-text-color: #444;
+    --plan-card-border-color: #e0e0e0;
+    --plan-name-color: #333;
+    --price-color: #007bff;
+    --period-color: #777;
+    --feature-color: #666;
+    --choose-plan-button-bg-color: #007bff;
+    --choose-plan-button-text-color: #fff;
+    --choose-plan-button-hover-bg-color: #0056b3;
+    --back-home-color: #007bff;
+    --popular-tag-bg-color: #ff9800;
+    --popular-tag-text-color: #fff;
+    --pricing-details-gradient: linear-gradient(to right, #e0f7fa, #e0f2f8);
+    --plans-section-gradient: #fff;
+    --button-font-family: 'Roboto', sans-serif;
+    --heading-font-family: 'Nunito', sans-serif;
+    --tab-inactive-bg-color: #f0f0f0;
+    /* Inactive tab background color */
+    --tab-inactive-text-color: #777;
+    /* Inactive tab text color */
+    --tab-active-bg-color: #007bff;
+    /* Active tab background color */
+    --tab-active-text-color: #fff;
+    /* Active tab text color */
+    --tab-hover-bg-color: #d0d0d0;
+    /* Hover background for inactive tabs */
+}
+
+.dark-theme {
+    --pricing-details-bg-color: #2d3740;
+    --pricing-details-text-color: #eee;
+    --plans-section-bg-color: #333a42;
+    --plans-section-text-color: #eee;
+    --plan-card-bg-color: #3a444d;
+    --plan-card-text-color: #ddd;
+    --plan-card-border-color: #555;
+    --plan-name-color: #eee;
+    --price-color: #a3bfe4;
+    --period-color: #ccc;
+    --feature-color: #ccc;
+    --choose-plan-button-bg-color: #a3bfe4;
+    --choose-plan-button-text-color: #333;
+    --choose-plan-button-hover-bg-color: #8cb3d9;
+    --back-home-color: #a3bfe4;
+    --popular-tag-bg-color: #ffb347;
+    --popular-tag-text-color: #222;
+    --pricing-details-gradient: linear-gradient(to right, #37474f, #455a64);
+    --plans-section-gradient: #333a42;
+    --tab-inactive-bg-color: #444;
+    /* Dark inactive tab background */
+    --tab-inactive-text-color: #ccc;
+    /* Dark inactive tab text */
+    --tab-active-bg-color: #a3bfe4;
+    /* Dark active tab background */
+    --tab-active-text-color: #222;
+    /* Dark active tab text */
+    --tab-hover-bg-color: #555;
+    /* Hover background for dark inactive tabs */
+}
+
+
+
+.pricing-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100vw;
+    align-items: stretch;
+}
+
+.pricing-details {
+    background: var(--pricing-details-gradient);
+    color: var(--pricing-details-text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 7% 5%;
+    /* Further reduced padding */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    flex: 1;
+}
+
+.pricing-title {
+    font-size: 2.5rem;
+    /* Further reduced font size */
+    margin-bottom: 0.7rem;
+    /* Further reduced margin */
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: var(--heading-font-family);
+}
+
+.pricing-subtitle {
+    font-size: 1rem;
+    /* Further reduced font size */
+    color: #777;
+    /* Lighter subtitle color */
+    margin-bottom: 1.5rem;
+    /* Further reduced margin */
+    font-weight: 400;
+    max-width: 95%;
+    /* Slightly wider max-width */
+    line-height: 1.4;
+}
+
+.ai-illustration {
+    width: 85%;
+    /* Further reduced illustration size */
+    max-width: 450px;
+    /* Further reduced max-width */
+    align-self: center;
+    margin-top: 1.5rem;
+    /* Further reduced margin */
+    opacity: 0.85;
+    /* Further reduced opacity */
+}
+
+
+.pricing-plans-section {
+    background-color: var(--plans-section-gradient);
+    color: var(--plans-section-text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4% 3%;
+    /* Further reduced padding */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    flex: 1;
+}
+
+.plans-title {
+    font-size: 2rem;
+    /* Further reduced font size */
+    margin-bottom: 1.8rem;
+    /* Further reduced margin */
+    font-weight: 600;
+    font-family: var(--heading-font-family);
+    letter-spacing: -0.01em;
+}
+
+.tabs-container {
+    display: flex;
+    margin-bottom: 1.2rem;
+    /* Further reduced margin */
+    background-color: var(--tab-inactive-bg-color);
+    /* Default tab container background */
+    border-radius: 20px;
+    /* Further reduced border-radius */
+    padding: 0.3rem;
+    /* Further reduced padding */
+}
+
+.tab-button {
+    background-color: var(--tab-inactive-bg-color);
+    /* Default inactive tab background */
+    color: var(--tab-inactive-text-color);
+    /* Default inactive tab text color */
+    border: none;
+    padding: 0.6rem 1.4rem;
+    /* Further reduced padding */
+    border-radius: 20px;
+    /* Further reduced border-radius */
+    font-size: 0.9rem;
+    /* Further reduced font size */
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: var(--button-font-family);
+    font-weight: 500;
+    margin: 0 0.1rem;
+    /* Further reduced spacing between tabs */
+}
+
+.tab-button:hover {
+    background-color: var(--tab-hover-bg-color);
+    /* Hover color for inactive tabs */
+}
+
+.tab-button.active {
+    background-color: var(--tab-active-bg-color);
+    /* Active tab background */
+    color: var(--tab-active-text-color);
+    /* Active tab text color */
+    font-weight: 600;
+}
+
+
+.plans-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    /* Further reduced gap */
+    margin-bottom: 2rem;
+    /* Further reduced margin */
+    max-width: 1000px;
+    /* Further reduced max-width */
+    width: 95%;
+}
+
+.plan-card {
+    background-color: var(--plan-card-bg-color);
+    color: var(--plan-card-text-color);
+    border-radius: 12px;
+    /* Further reduced border-radius */
+    border: 1px solid var(--plan-card-border-color);
+    padding: 1.6rem;
+    /* Further reduced padding */
+    width: 280px;
+    /* Further reduced width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.04);
+    /* Further reduced shadow */
+    position: relative;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-3px);
+    /* Further reduced hover translate */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    /* Further reduced hover shadow */
+}
+
+
+.plan-card.free {
+    border-top: 4px solid #2ecc71;
+    /* Further reduced border thickness */
+}
+
+.plan-card.plus {
+    border-top: 4px solid #ff9800;
+    /* Further reduced border thickness */
+    transform: scale(1.02);
+    /* Further reduced scale effect */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    /* Further reduced shadow for popular card */
+}
+
+.plan-card.plus:hover {
+    transform: scale(1.02) translateY(-3px);
+    /* Further reduced hover translate for popular card */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+    /* Further reduced hover shadow for popular card */
+}
+
+
+.plan-card.pro {
+    border-top: 4px solid #3498db;
+    /* Further reduced border thickness */
+}
+
+.plan-card.business-basic {
+    border-top: 4px solid #f39c12;
+    /* Example color for business basic */
+    /* Further reduced border thickness */
+}
+
+.plan-card.business-pro {
+    border-top: 4px solid #c0392b;
+    /* Example color for business pro */
+    /* Further reduced border thickness */
+}
+
+.plan-card.business-custom {
+    border-top: 4px solid #9b59b6;
+    /* Example color for business custom */
+    /* Further reduced border thickness */
+}
+
+
+.popular-tag {
+    position: absolute;
+    top: -9px;
+    /* Further reduced top position */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--popular-tag-bg-color);
+    color: var(--popular-tag-text-color);
+    padding: 0.4rem 0.9rem;
+    /* Further reduced padding */
+    border-radius: 18px;
+    /* Further reduced border-radius */
+    font-size: 0.85rem;
+    /* Further reduced font size */
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    /* Further reduced shadow */
+}
+
+
+.plan-name {
+    font-size: 1.5rem;
+    /* Further reduced font size */
+    margin-bottom: 0.9rem;
+    /* Further reduced margin */
+    color: var(--plan-name-color);
+    font-weight: 600;
+    font-family: var(--heading-font-family);
+}
+
+.plan-description {
+    color: #999;
+    /* Even lighter description color */
+    margin-bottom: 1.2rem;
+    /* Further reduced margin */
+    font-size: 0.9rem;
+    /* Further reduced font size */
+    line-height: 1.3;
+}
+
+.price {
+    font-size: 2.2rem;
+    /* Further reduced font size */
+    font-weight: 700;
+    color: var(--price-color);
+    margin-bottom: 0.4rem;
+    /* Further reduced margin */
+    letter-spacing: -0.02em;
+}
+
+.period {
+    font-size: 0.9rem;
+    /* Further reduced font size */
+    color: var(--period-color);
+    margin-left: 0.2rem;
+}
+
+.features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.8rem;
+    /* Further reduced margin */
+}
+
+.features li {
+    margin-bottom: 0.5rem;
+    /* Further reduced margin */
+    color: var(--feature-color);
+    font-size: 0.85rem;
+    /* Further reduced font size */
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    /* Further reduced gap */
+    text-align: left;
+}
+
+.features li .feature-icon {
+    width: 15px;
+    /* Further reduced icon size */
+    height: 15px;
+    /* Further reduced icon size */
+    fill: var(--price-color);
+    flex-shrink: 0;
+}
+
+.features li .feature-header {
+    font-weight: 500;
+    color: var(--plan-name-color);
+}
+
+
+.choose-plan-button {
+    background-color: var(--choose-plan-button-bg-color);
+    color: var(--choose-plan-button-text-color);
+    border: none;
+    padding: 0.7rem 1.8rem;
+    /* Further reduced padding */
+    border-radius: 20px;
+    /* Further reduced border-radius */
+    font-size: 0.9rem;
+    /* Further reduced font size */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    /* Further reduced shadow */
+    font-family: var(--button-font-family);
+    font-weight: 500;
+    /* Slightly reduced font weight */
+}
+
+.choose-plan-button:hover {
+    background-color: var(--choose-plan-button-hover-bg-color);
+    transform: translateY(-2px);
+    /* Further reduced hover translate */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    /* Further reduced hover shadow */
+}
+
+.choose-plan-button.current-plan-tag {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.choose-plan-button.current-plan-tag:hover {
+    background-color: #5a6268;
+    box-shadow: none;
+}
+
+.current-plan-tag {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 0.6rem 1.4rem;
+    /* Further reduced padding */
+    border-radius: 18px;
+    /* Further reduced border-radius */
+    font-size: 0.9rem;
+    /* Further reduced font size */
+    font-weight: 500;
+    /* Slightly reduced font weight */
+    display: inline-block;
+    margin-top: 1rem;
+    /* Further reduced margin */
+}
+
+
+.back-home {
+    cursor: pointer;
+    font-size: 0.85rem;
+    /* Further reduced font size */
+    margin-bottom: 2rem;
+    /* Further reduced margin */
+    text-decoration: none;
+    border: none;
+    color: var(--back-home-color);
+    transition: color 0.3s ease;
+    display: inline-block;
+    font-weight: 500;
+}
+
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+
+.logo-left {
+    position: absolute;
+    top: 20px;
+    /* Further reduced top position */
+    left: 20px;
+    /* Further reduced left position */
+    width: 9%;
+    /* Further reduced logo size */
+    max-width: 70px;
+    /* Further reduced max-width */
+    margin-bottom: 0.3rem;
+    /* Further reduced margin */
+}
+
+.logo-right {
+    display: none;
+    width: 22%;
+    /* Further reduced logo size */
+    max-width: 130px;
+    /* Further reduced max-width */
+    margin-bottom: 0.8rem;
+    /* Further reduced margin */
+}
+
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+    width: 100%;
+    padding: 1.2rem 0;
+    /* Further reduced padding */
+    border-top: 1px solid #eee;
+}
+
+
+.logo {
+    width: 22px;
+    /* Further reduced logo size */
+    height: auto;
+    margin-bottom: 0.3rem;
+    /* Further reduced margin */
+}
+
+.footer-links {
+    display: flex;
+    gap: 0.5rem;
+    /* Further reduced gap */
+}
+
+.footer-link {
+    color: #aaa;
+    /* Lighter footer link color */
+    text-decoration: none;
+    font-size: 0.8rem;
+    /* Further reduced font size */
+}
+
+.separator {
+    color: #aaa;
+    /* Lighter separator color */
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pricing-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pricing-details {
+        flex: none;
+        width: 100%;
+        padding: 12% 4%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .pricing-title {
+        font-size: 1.8rem;
+        /* Even further reduced font size on mobile */
+    }
+
+    .pricing-subtitle {
+        font-size: 0.9rem;
+        /* Even further reduced font size on mobile */
+        max-width: 98%;
+        /* Slightly wider max-width on mobile */
+    }
+
+    .ai-illustration {
+        max-width: 98%;
+        /* Slightly wider illustration on mobile */
+        margin-top: 0.8rem;
+        /* Further reduced margin on mobile */
+    }
+
+    .pricing-plans-section {
+        flex: none;
+        width: 100%;
+        padding: 7% 3%;
+        /* Further reduced padding */
+    }
+
+    .plans-title {
+        font-size: 1.6rem;
+        /* Even further reduced font size on mobile */
+        margin-bottom: 1.2rem;
+        /* Further reduced margin on mobile */
+    }
+
+    .tabs-container {
+        flex-direction: column;
+        /* Stack tabs on mobile */
+        align-items: stretch;
+        /* Make tabs full width on mobile */
+        border-radius: 0;
+        /* No border radius on mobile tabs container */
+        padding: 0;
+        /* No padding on mobile tabs container */
+        margin-bottom: 1rem;
+        /* Further reduced margin below tabs on mobile */
+    }
+
+    .tab-button {
+        border-radius: 0;
+        /* No border radius on mobile tabs */
+        margin: 0;
+        /* No margin between tabs on mobile */
+        border-bottom: 1px solid var(--plan-card-border-color);
+        /* Separator between tabs on mobile */
+        padding: 0.7rem 1rem;
+        /* Further reduced padding for mobile tabs */
+        font-size: 0.85rem;
+        /* Even further reduced font size on mobile tabs */
+        text-align: center;
+        /* Center align tab text on mobile */
+    }
+
+    .tab-button:hover {
+        background-color: var(--tab-hover-bg-color);
+        /* Hover color for inactive tabs */
+    }
+
+    .tab-button.active {
+        border-bottom: 2px solid var(--tab-active-bg-color);
+        /* Further reduced bottom border for active mobile tab */
+    }
+
+
+    .plans-group {
+        flex-direction: column;
+        align-items: center;
+        width: 98%;
+        /* Slightly wider plans group on mobile */
+        gap: 1.4rem;
+        /* Further reduced gap on mobile */
+    }
+
+    .plan-card {
+        width: 100%;
+        max-width: 350px;
+        /* Further reduced max-width on mobile cards */
+        padding: 1.5rem;
+        /* Further reduced padding on mobile cards */
+    }
+
+    .plan-card.plus {
+        transform: scale(1);
+        /* Reset scale on mobile */
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.04);
+        /* Further reduced shadow on mobile */
+    }
+
+
+    .logo-left {
+        display: none;
+    }
+
+    .logo-right {
+        display: block;
+        position: static;
+        margin-bottom: 0.6rem;
+        /* Further reduced margin on mobile logo */
+        left: auto;
+        top: auto;
+        width: 30%;
+        /* Further reduced logo size on mobile */
+        max-width: 150px;
+    }
+
+    .footer {
+        position: static;
+        margin-top: 1.5rem;
+        /* Further reduced margin on mobile footer */
+        padding-bottom: 1.5rem;
+        /* Further reduced padding on mobile footer */
+        border-top: none;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        /* Further reduced gap on mobile footer links */
+    }
+}
+
+/* For very small screens (e.g., phones in portrait mode) */
+@media (max-width: 375px) {
+    .pricing-title {
+        font-size: 1.7rem;
+        /* Even further reduced title font size on very small screens */
+    }
+
+    .pricing-subtitle {
+        font-size: 0.8rem;
+        /* Even further reduced subtitle font size on very small screens */
+    }
+
+    .plans-title {
+        font-size: 1.5rem;
+        /* Even further reduced plans title font size on very small screens */
+    }
+
+    .tab-button {
+        font-size: 0.8rem;
+        /* Even further reduced tab font size on very small screens */
+        padding: 0.5rem 1rem;
+        /* Even smaller padding for very small tabs */
+    }
+
+    .plan-card {
+        padding: 1rem;
+        /* Even further reduced padding on very small cards */
+    }
+
+    .plan-name {
+        font-size: 1.4rem;
+        /* Even further reduced plan name font size on very small screens */
+    }
+
+    .price {
+        font-size: 2rem;
+        /* Even further reduced price font size on very small screens */
+    }
+
+    .features li {
+        font-size: 0.8rem;
+        /* Even further reduced feature font size on very small screens */
+    }
+
+    .choose-plan-button {
+        font-size: 0.85rem;
+        /* Even further reduced button font size on very small screens */
+        padding: 0.5rem 1.2rem;
+        /* Even smaller button padding for very small screens */
+    }
+
+    .current-plan-tag {
+        font-size: 0.85rem;
+        /* Even further reduced current plan tag font size on very small screens */
+        padding: 0.5rem 1rem;
+        /* Even smaller current plan tag padding for very small screens */
+    }
+
+    .back-home {
+        font-size: 0.8rem;
+        /* Even further reduced back home font size on very small screens */
+        margin-bottom: 1.5rem;
+        /* Even further reduced back home margin on very small screens */
+    }
+
+    .footer-link {
+        font-size: 0.75rem;
+        /* Even further reduced footer link font size on very small screens */
+    }
+}

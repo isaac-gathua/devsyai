@@ -1,0 +1,78 @@
+:root {
+  --card-hover-bg-color: #ffff;
+  --card-text-color: black;
+}
+
+.dark-theme {
+  --card-hover-bg-color: #444749;
+  --card-text-color: rgb(255, 255, 255);
+}
+  
+  .container-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+  }
+  
+  .form-container {
+    background: var(--card-hover-bg-color);
+    color: var(--card-text-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    width: 400px;
+    text-align: center;
+  }
+  
+  .logo {
+    width: 100px;
+    margin-bottom: 20px;
+  }
+
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  
+  .login-button {
+    background-color: #4facfe;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .login-button:hover {
+    background-color: #00c6ff;
+  }
+  
+  .links {
+    margin-top: 20px;
+  }
+  
+  .forgot-password,
+  .signup {
+    text-decoration: none;
+    color: #4facfe;
+    font-size: 0.9rem;
+    display: block;
+    margin-top: 10px;
+  }
+  
+  .forgot-password:hover,
+  .signup:hover {
+    text-decoration: underline;
+  }

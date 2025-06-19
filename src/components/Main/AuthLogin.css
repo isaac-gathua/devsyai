@@ -1,0 +1,244 @@
+:root {
+  /* Light theme variables (default) */
+  --body-bg-color: #fff;
+  --body-text-color: #333;
+  --left-section-bg-color: #f0f4f9;
+  --left-section-text-color: #000;
+  --right-section-bg-color: #fff;
+  --right-section-text-color: #000;
+  --login-button-text-color: #a3bfe4;
+  --login-button-border-color: #a3bfe4;
+  --signup-button-bg-color: #a3bfe4;
+  --signup-button-text-color: #fff;
+  --try-first-color: #a3bfe4;
+  --signup-button-hover: #007bff;
+}
+
+.dark-theme {
+  /* Dark theme variables */
+  --body-bg-color: #2c3c4b; /* Dark background for body */
+  --body-text-color: #eee; /* Light text for body */
+  --left-section-bg-color: #37393b; /* Darker left section background */
+  --left-section-text-color: #eee; /* Light text for left section */
+  --right-section-bg-color: #44474a; /* Darker right section background */
+  --right-section-text-color: #eee; /* Light text for right section */
+  --login-button-text-color: #a3bfe4; /* Lighter blue for login button text */
+  --login-button-border-color: #a3bfe4; /* Lighter blue for login button border */
+  --signup-button-bg-color: #a3bfe4; /* Lighter blue for signup button background */
+  --signup-button-text-color: #333; /* Darker text for signup button */
+  --try-first-color: #a3bfe4; /* Lighter blue for "Try First" link */
+  --signup-button-hover: #007bff;
+}
+
+
+img {
+  /* Prevents right-click saving and dragging */
+  user-select: none;
+  -webkit-user-drag: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  /* Disables highlighting */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+body {
+  overflow: hidden;
+  background-color: var(--body-bg-color);
+  color: var(--body-text-color);
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme switch */
+}
+
+.auth-login-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.left-section {
+  background-color: var(--left-section-bg-color);
+  color: var(--left-section-text-color);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 5%;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme switch */
+}
+
+.left-title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.left-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.right-section {
+  background-color: var(--right-section-bg-color);
+  color: var(--right-section-text-color);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5%;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme switch */
+}
+
+.right-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-button,
+.signup-button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Smooth transition for theme switch */
+}
+
+.login-button {
+  background-color: transparent;
+  border: 1px solid var(--login-button-border-color);
+  color: var(--login-button-text-color);
+}
+
+.signup-button {
+  background-color: var(--signup-button-bg-color);
+  color: var(--signup-button-text-color);
+}
+
+.try-first {
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 3rem;
+  text-decoration: none;
+  border: none;
+  color: var(--try-first-color);
+  transition: color 0.3s ease; /* Smooth transition for theme switch */
+}
+
+.login-button:hover {
+  background-color: var(--try-first-color);
+  
+} /* You can add hover styles if needed, potentially using variables */
+
+.logo-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20%;
+  /* Adjust as needed */
+  margin-bottom: 20px;
+}
+
+.logo-right {
+  position: absolute;
+  width: 40%;
+  float: center;
+  left: 30%;
+  margin-bottom: 0.5rem;
+  top: 30px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  /* Position at the bottom */
+  bottom: 20px;
+  width: 100%;
+}
+
+.logo {
+  width: 30px;
+  /* Adjust as needed */
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer-link {
+  color: gray; /* Keep gray for footer links, or adjust variable if needed */
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.separator {
+  color: gray; /* Keep gray for separator, or adjust variable if needed */
+}
+
+@media (min-width: 768px) {
+  .logo-right {
+    display: none;
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .left-section {
+    display: none;
+  }
+
+  .logo-right {
+    display: block;
+  }
+
+  .auth-login-container {
+    flex-direction: column;
+  }
+
+  .left-section,
+  .right-section {
+    flex: 1;
+    padding: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .left-title {
+    font-size: 2rem;
+  }
+
+  .left-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .right-title {
+    font-size: 2rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 80%;
+  }
+
+  .login-button,
+  .signup-button {
+    width: 100%;
+  }
+}

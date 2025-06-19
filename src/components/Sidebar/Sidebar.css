@@ -1,23 +1,118 @@
+:root {
+    /* Sidebar Light theme variables (default) */
+    --sidebar-bg-color: #f0f4f9;
+    --sidebar-text-color: #282828;
+    /* Default text color for sidebar if needed */
+    --new-chat-bg-color: #e6eaf1;
+    --new-chat-text-color: #505050;
+    --new-chat-hover-bg-color: #e0e0e5;
+    --recent-entry-color: #282828;
+    /* Default recent entry text color if needed */
+    --recent-entry-hover-bg-color: #e2e6eb;
+    --menu-hover-bg-color: #e8eaed;
+    --sidebar-scrollbar-thumb-bg: #888;
+    --sidebar-scrollbar-thumb-hover-bg: #555;
+    --sidebar-scrollbar-track-bg: transparent;
+    --sidebar-recent-entry-active: #6188cca6;
+    /* Default scrollbar track is transparent in light mode */
+}
+
+.dark-theme {
+    /* Sidebar Dark theme variables */
+    --sidebar-bg-color: #323236;
+    --sidebar-text-color: #fff;
+    /* Example: White text in dark mode if needed */
+    --new-chat-bg-color: #4f5356;
+    --new-chat-text-color: white;
+    --new-chat-hover-bg-color: #888e93;
+    --recent-entry-color: #eee;
+    /* Example: Lighter text for recent entries in dark mode if needed */
+    --recent-entry-hover-bg-color: #44474a;
+    /* Example: Darker hover for recent entries in dark mode */
+    --menu-hover-bg-color: #44474a;
+    /* Darker menu hover in dark mode */
+    --sidebar-scrollbar-thumb-bg: #555;
+    --sidebar-scrollbar-thumb-hover-bg: #888;
+    --sidebar-scrollbar-track-bg: transparent;
+    --sidebar-recent-entry-active: #2e4d83a6;
+    /* Keep scrollbar track transparent in dark mode as well or adjust if needed */
+}
+
+
 .sidebar {
-    min-height: 100svh;
+    min-height: 100% !important;
     display: inline-flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #f0f4f9;
+    background-color: var(--sidebar-bg-color);
     padding: 25px 15px;
     transition: width 0.15s ease, padding 0.3s ease;
     z-index: 999;
     user-select: none;
 }
 
+.sidebar .recent::-webkit-scrollbar {
+    width: 8px;
+    background: var(--sidebar-scrollbar-track-bg) !important;
+    /* Variable for track color */
+}
+
+.sidebar .recent::-webkit-scrollbar-track {
+    background: var(--sidebar-scrollbar-track-bg) !important;
+    /* Variable for track color */
+    border: none !important;
+}
+
+.sidebar .recent::-webkit-scrollbar-thumb {
+    background: var(--sidebar-scrollbar-thumb-bg);
+    /* Variable for thumb color */
+    border-radius: 4px;
+}
+
+.sidebar .recent::-webkit-scrollbar-thumb:hover {
+    background: var(--sidebar-scrollbar-thumb-hover-bg);
+    /* Variable for thumb hover color */
+}
+
+/* Optional: Add a subtle shadow for depth */
+.sidebar .recent::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .recent::-webkit-scrollbar-thumb {
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+
 @media (max-width: 800px) {
     .sidebar {
         position: fixed;
+        transition: width 0.15s ease, padding 0.3s ease;
+        height: 100%;
     }
+
+    .sidebar.extended {
+        width: 300px;
+        display: flex;
+    }
+
+
+    .sidebar.collapsed {
+        display: none;
+    }
+
+    /*.menu {
+        display: block;
+        z-index: 1000;
+        left: 5px !important;
+        float: left;
+        top: 5px !important;
+        position: fixed;
+    }*/
 }
 
 .sidebar.extended {
-    width: 250px;
+    width: 300px;
 }
 
 .sidebar.collapsed {
@@ -28,9 +123,27 @@
     width: 20px;
 }
 
+.menu-icon-img {
+    width: 20px;
+}
+
 .menu {
     width: 50px;
     height: 50px;
+    top: 6px;
+    left: 15px;
+    display: -ms-grid;
+    display: grid;
+    place-items: center;
+    position: fixed;
+    cursor: pointer;
+    border-radius: 100svh;
+}
+
+.menu-icon {
+    width: 20px;
+    height: 20px;
+    position: relative;
     display: -ms-grid;
     display: grid;
     place-items: center;
@@ -38,11 +151,16 @@
     border-radius: 100svh;
 }
 
-.menu:hover {
-    background-color: #e8eaed;
+.menu-icon:hover {
+    background-color: var(--menu-hover-bg-color);
 }
 
-.top, .bottom {
+.menu:hover {
+    background-color: var(--menu-hover-bg-color);
+}
+
+.top,
+.bottom {
     display: grid;
     gap: 0.5rem;
     -ms-flex-line-pack: start;
@@ -57,16 +175,18 @@
     align-items: center;
     gap: 10px;
     padding: 10px 15px;
-    background-color: #e6eaf1;
+    background-color: var(--new-chat-bg-color);
     border-radius: 50px;
     font-size: 14px;
-    color: #505050;
+    color: var(--new-chat-text-color);
     cursor: pointer;
 }
 
+
 .new-chat:hover {
-    background-color: #e0e0e5;
+    background-color: var(--new-chat-hover-bg-color);
 }
+
 
 .new-chat {
     justify-content: center;
@@ -74,7 +194,7 @@
 }
 
 .sidebar .recent-title {
-    margin-top: 40px;
+    margin-top: 20px;
     margin-bottom: 20px;
 }
 
@@ -85,12 +205,12 @@
     gap: 10px;
     padding: 10px;
     border-radius: 100vh;
-    color: #282828;
+    color: var(--recent-entry-color);
     cursor: pointer;
 }
 
 .sidebar .recent-entry:hover {
-    background-color: #e2e6eb;
+    background-color: var(--recent-entry-hover-bg-color);
 }
 
 .fade {
@@ -106,12 +226,19 @@
     opacity: 1;
     visibility: visible;
 }
+.image-gen {
+    background: var(--gradient);
+}
+.image-gen:hover {
+    background: var(--gradient-reverse);
+}
 
 
 @keyframes fadeIn {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -121,6 +248,7 @@
     from {
         opacity: 1;
     }
+
     to {
         opacity: 0;
     }
@@ -147,7 +275,7 @@
 }
 
 .recent {
-    max-height: 300px;
+    max-height: 55vh;
     overflow-y: auto;
 }
 
@@ -155,3 +283,163 @@
     white-space: nowrap;
     overflow: hidden;
 }
+
+
+.sidebar .recent .recent-entry.active {
+    background-color: var(--sidebar-recent-entry-active);
+    /* Example active background color */
+    font-weight: bold;
+    color: white;
+    /* Example active font weight */
+    /* Add any other styles to visually highlight the active conversation */
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 998; /* Make sure it's below the sidebar but above everything else */
+  }
+  
+  @media (min-width: 769px) {
+    .sidebar-overlay {
+      display: none !important;
+    }
+  }
+
+  .new-banner {
+    padding: 1px 3px;
+    background: linear-gradient(90deg, #4b90ff, #ff5546, #4b90ff);
+    border-radius: 3px;
+  }
+
+  /* Backdrop covering the entire viewport */
+.popup-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1001;
+  }
+  
+  /* Centered modal with responsive sizing */
+  .popup-modal {
+    position: fixed;
+    top: 40%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+    background-color: var(--popup-bg-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--popup-shadow-color) 0 4px 16px;
+    border: 1px solid var(--popup-border-color);
+    z-index: 1002;
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  /* Modal heading */
+  .popup-modal h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+  
+  /* Modal paragraph text */
+  .popup-modal p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  
+  /* Button container */
+  .popup-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  
+  /* MUI Button overrides */
+  .popup-button {
+    text-transform: none !important;
+    font-size: 14px !important;
+    padding: 6px 16px !important;
+  }
+  
+  .popup-button.MuiButton-outlined {
+    color: var(--text-primary) !important;
+    border-color: var(--popup-border-color) !important;
+  }
+  
+  .popup-button.MuiButton-outlined:hover {
+    background-color: var(--card-hover-bg-color) !important;
+  }
+  
+  .popup-button.MuiButton-contained {
+    background-color: var(--accent) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  .popup-button.MuiButton-contained:hover {
+    background-color: var(--accent-hover) !important;
+  }
+  
+  .popup-button.MuiButton-contained.MuiButton-containedError {
+    background-color: #d32f2f !important;
+  }
+  
+  .popup-button.MuiButton-contained.MuiButton-containedError:hover {
+    background-color: #b71c1c !important;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    .popup-modal {
+        top: 40%;
+        left: 0;
+        margin: 20px;
+      width: 100% !important;
+      padding: 16px;
+    }
+  
+    .popup-modal h3 {
+      font-size: 16px;
+    }
+  
+    .popup-modal p {
+      font-size: 13px;
+    }
+  
+    .popup-button {
+      font-size: 13px !important;
+      padding: 5px 12px !important;
+    }
+  }
+  
+  @media (max-height: 500px) {
+    .popup-modal {
+      max-height: 90vh;
+      padding: 16px;
+    }
+    .search-icon{
+        display: block !important;
+    }
+  }
+
+  .search-icon {
+    display: block !important;
+  }

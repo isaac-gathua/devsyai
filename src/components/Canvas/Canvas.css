@@ -1,0 +1,212 @@
+
+/*
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--main-bg-color);
+}
+
+
+.main-content-wrapper {
+    width: 100%;
+    transition: width 0.3s ease-in-out, margin-left 0.3s ease-in-out;
+}
+
+.main-content-wrapper.canvas-open {
+    width: calc(100% - 40vw);
+    margin-left: 40vw;
+}
+
+.main {
+    height: 100%;
+    overflow-y: auto;
+    background-color: var(--main-bg-color);
+    box-sizing: border-box;
+}
+
+.canvas-panel {
+    width: 40vw;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: var(--main-bg-color);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.canvas-panel.open {
+    transform: translateX(0);
+}
+
+/* Canvas Header */
+.canvas-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--nav-bg-color);
+    border-bottom: 1px solid var(--search-box-border-color);
+}
+
+/* Canvas Close Button */
+.canvas-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.canvas-close-btn:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+/* Canvas Content */
+.canvas-content {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: hidden;
+}
+
+.canvas-tab-content.active {
+    display: block;
+}
+
+/* Code Editor Styles */
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: var(--result-title-bg-color);
+    border-radius: 8px 8px 0 0;
+}
+
+.language-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--result-title-p-color);
+    text-transform: uppercase;
+}
+
+.code-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.copy-button, .download-button, .run-button {
+    background-color: var(--action-icon-hover-bg-color);
+    border: none;
+    color: var(--result-title-p-color);
+    padding: 0.4rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.copy-button:hover, .download-button:hover, .run-button:hover {
+    background-color: var(--icon-hover-bg-color);
+    transform: translateY(-1px);
+    box-shadow: var(--action-icon-shadow-hover);
+}
+
+.run-button {
+    background-color: var(--accent);
+    color: white;
+}
+
+.run-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.download-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.download-button:hover {
+    background-color: #218838;
+}
+
+.code-block-wrapper {
+    border: 1px solid var(--pre-border-color);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+.code-output {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--pre-bg-color);
+    border-radius: 8px;
+    color: var(--result-color);
+}
+
+/* Text Editor Styles */
+.quill {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--pre-border-color);
+}
+
+.ql-toolbar {
+    background-color: var(--result-title-bg-color);
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid var(--pre-border-color);
+}
+
+.ql-container {
+    border-radius: 0 0 8px 8px;
+    color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content-wrapper.canvas-open {
+        width: 0;
+        margin-left: 0;
+        overflow: hidden;
+    }
+
+    .canvas-panel {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .main {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .code-actions {
+        flex-wrap: wrap;
+    }
+
+    .copy-button, .download-button, .run-button {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+
+    .language-name {
+        font-size: 0.8rem;
+    }
+
+    .ql-container {
+        font-size: 0.9rem;
+    }
+}
